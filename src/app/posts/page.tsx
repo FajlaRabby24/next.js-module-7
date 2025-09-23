@@ -1,9 +1,10 @@
-import ClientPosts from "../components/ClientPosts";
+import ServerPosts from "../components/ServerPosts";
 
 const PostPage = () => {
   return (
     <div>
-      <ClientPosts />
+      {/* <ClientPosts /> */}
+      <ServerPosts />
     </div>
   );
 };

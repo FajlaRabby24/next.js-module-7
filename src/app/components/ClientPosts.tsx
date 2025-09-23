@@ -31,7 +31,7 @@ const ClientPosts = () => {
     return <p>Loading...</p>;
   }
   if (error) {
-    return <p>Error: {error}</p>;
+    return <p className="text-red-600">Error: {error}</p>;
   }
 
   return (
