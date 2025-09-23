@@ -1,9 +1,14 @@
 import { Post } from "@/types/post";
 
 const ServerPosts = async () => {
-  const res = await fetch(`https://jsonplaceholder.typicode.com/posts`);
+  const res = await fetch(`https://jsonplaceholder.typicode.com/posts`, {
+    next: {
+      //   revalidate: 60 * 60 * 24,
+      tags: ["posts"],
+    },
+  });
   const posts = await res.json();
-  console.log(posts);
+  //   console.log(posts);
   return (
     <div>
       <h1>Posts</h1>
