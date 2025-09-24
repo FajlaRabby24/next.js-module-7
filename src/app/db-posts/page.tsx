@@ -1,10 +1,25 @@
-import { connectDB } from "@/lib/mongodb";
-import { Post } from "@/models/post";
+"use client";
 
-const PostsPages = async () => {
-  await connectDB();
-  const posts = await Post.find().lean();
+import { PostDB } from "@/types/post";
+import { useEffect, useState } from "react";
+
+const PostsPages = () => {
+  // 1st approch
+  // await connectDB();
+  // const posts = await Post.find().lean();
   //   console.log(posts);
+
+  // 2nd approch
+  const [posts, setPosts] = useState<PostDB[]>([]);
+  useEffect(() => {
+    fetchPosts();
+  }, []);
+
+  const fetchPosts = async () => {
+    const res = await fetch("/api/posts");
+    const data = await res.json();
+    setPosts(data);
+  };
   return (
     <div>
       <h1 className="mb-4">All Posts</h1>
@@ -14,6 +29,7 @@ const PostsPages = async () => {
             <h2>{post.title}</h2>
             <p>Author: {post.author}</p>
             <p>{post.description}</p>
+            <button className="btn btn-error mt-2">Delete</button>
           </li>
         ))}
       </ul>

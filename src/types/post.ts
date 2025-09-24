@@ -12,3 +12,13 @@ export interface CommentsProps {
   email: string;
   body: string;
 }
+
+export interface PostDB {
+  _id: string;
+  title: string;
+  author: string;
+  description: string;
+  createdAt: Date;
+  updatedAt: Date;
+  __v: number;
+}
