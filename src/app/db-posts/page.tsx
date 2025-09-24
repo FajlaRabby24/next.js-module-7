@@ -44,6 +44,19 @@ const PostsPages = () => {
       alert("Error createing post");
     }
   };
+
+  // delte post
+  const deletePost = async (id: string) => {
+    try {
+      await fetch(`/api/posts/${id}`, {
+        method: "DELETE",
+      });
+      alert("post deleted successfully!");
+      fetchPosts();
+    } catch (error) {
+      alert("Error deleting post");
+    }
+  };
   return (
     <div>
       <h1 className="mb-4">All Posts</h1>
@@ -76,7 +89,12 @@ const PostsPages = () => {
             <h2>{post.title}</h2>
             <p>Author: {post.author}</p>
             <p>{post.description}</p>
-            <button className="btn btn-error mt-2">Delete</button>
+            <button
+              onClick={() => deletePost(post._id)}
+              className="btn btn-error mt-2"
+            >
+              Delete
+            </button>
           </li>
         ))}
       </ul>
