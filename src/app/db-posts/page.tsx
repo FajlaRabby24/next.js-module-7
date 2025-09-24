@@ -1,6 +1,7 @@
 "use client";
 
 import { PostDB } from "@/types/post";
+import Link from "next/link";
 import { useEffect, useState } from "react";
 
 const PostsPages = () => {
@@ -86,9 +87,12 @@ const PostsPages = () => {
       <ul className="space-y-4">
         {posts.map((post) => (
           <li key={post._id as any} className="border p-4 rounded-lg shadow-md">
-            <h2>{post.title}</h2>
-            <p>Author: {post.author}</p>
-            <p>{post.description}</p>
+            <Link href={`/db-posts/${post._id}`}>
+              <h2>{post.title}</h2>
+            </Link>
+            <Link href={`/db-posts/${post._id}/edit`}>
+              <button className="btn mt-2 mr-2  btn-warning">Edit</button>
+            </Link>
             <button
               onClick={() => deletePost(post._id)}
               className="btn btn-error mt-2"

@@ -26,3 +26,17 @@ export const DELETE = async (
   }
   return NextResponse.json({ message: "Post deleted successfully!" });
 };
+
+export const PUT = async (
+  req: Request,
+  { params }: { params: { id: string } }
+) => {
+  await connectDB();
+  const { id } = await params;
+  const body = await req.json();
+  const updatePost = await Post.findByIdAndUpdate(id, body, { new: true });
+  return NextResponse.json({
+    message: "Post updated Successfully",
+    post: updatePost,
+  });
+};
