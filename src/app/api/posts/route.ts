@@ -7,3 +7,13 @@ export const GET = async () => {
   const posts = await Post.find().lean();
   return NextResponse.json(posts);
 };
+
+export const POST = async (req: Request) => {
+  await connectDB();
+  const body = await req.json();
+  const newPost = await Post.create(body);
+  return NextResponse.json({
+    message: "Post created successfully!",
+    post: newPost,
+  });
+};
