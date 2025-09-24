@@ -31,3 +31,19 @@ export const getUserCommentsByPostId = async (
   }
   return await res.json();
 };
+
+export const getUsers = async (): Promise<User[]> => {
+  const res = await fetch(`https://jsonplaceholder.typicode.com/users`);
+  if (!res.ok) {
+    throw new Error("Faild to fetch user posts!");
+  }
+  return await res.json();
+};
+
+export const getPosts = async (): Promise<Post[]> => {
+  const res = await fetch(`https://jsonplaceholder.typicode.com/posts`);
+  if (!res.ok) {
+    throw new Error("Faild to fetch user posts!");
+  }
+  return await res.json();
+};
